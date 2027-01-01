@@ -505,10 +505,28 @@ body.focus7 main{display:block;max-width:1100px}
 #space81 label{display:block;font-weight:600}
 #space81::backdrop{background:#08263c85}
 #syncOpen,#aiText,#review80 #serverOnly80{display:none!important}
-</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"></head>
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><style>
+#space81{width:min(94vw,620px);max-width:94vw}
+#space81 .line81{align-items:center}
+#space81 button[aria-pressed=true],#space81 .go81,#bulk9{background:#006e66;color:white}
+#space81 .line81 span{font-weight:600;white-space:pre-line}
+#space81 .line81 button{font-size:13px;min-height:40px}
+#space81 input[type=checkbox],#keep9{display:inline-block;width:18px;height:18px;vertical-align:middle;margin:5px}
+#space81 #tabs9{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}
+#space81 textarea,#space81 select,#bulkDialog9 select{width:100%;font-size:16px;margin:6px 0;padding:9px;border:1px solid #bfd2d6;border-radius:9px}
+#space81 textarea{min-height:78px}
+#space81 #note81,#space81 #items81>p,#bulkPreview9{white-space:pre-line;background:#eef7f6;border-radius:10px;padding:12px;line-height:1.5}
+#space81 #note81:empty,#space81 #info81:empty{display:none}
+#bulkDialog9{width:min(94vw,690px);max-height:88dvh;overflow:auto}
+#bulkFields9{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:10px 0}
+#bulkPreview9{max-height:25vh;overflow:auto;font-size:14px}
+#bulkDialog9 button{width:auto}#bulk9{width:100%;margin:4px 0 10px}
+@media(max-width:850px){.top .actions button{white-space:normal;font-size:12px;padding:5px}#studioBar button{padding-inline:6px}#studioBar #install{min-height:32px;padding:4px}#strip7{max-height:112px}}
+@media(max-width:480px){#studioBar #writer{padding-inline:3px}#studioBar #projName{flex:1 1 40px}#space81 .line81 span{flex-basis:100%}#space81{padding:14px}#studioBar{padding-block:4px}.top{padding-block:6px}}
+</style></head>
 <body>
 <header><div class="top"><img id="mark" alt=""><div class="brand"><h1>Yalova ÖDM Sosyal Medya</h1><span id="deviceState"></span><span role="status" id="saveState">Otomatik kayıt hazırlanıyor…</span></div>
-<button id="fileToggle" aria-label="İndirme seçenekleri" aria-controls="fileActions" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg></button><div id="fileActions" class="flex actions"><select id="quality" aria-label="Çıktı çözünürlüğü"><option value="2">2160 × 2160</option><option value="1">1080 × 1080</option><option value="4">3840 × 3840 · 4K</option></select><select id="fileType52" aria-label="Dosya biçimi"><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option></select><button id="save" disabled>Taslağı indir</button><button id="pack" disabled>Tüm boyutlarda indir</button><button class="main" id="download" disabled>PNG indir</button><button type="button" id="share" aria-haspopup="dialog" aria-controls="shareSheet" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>Paylaş</button></div></div></header><div class="studioBar" id="studioBar" inert>
+<button id="fileToggle" aria-label="İndirme seçenekleri" aria-controls="fileActions" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg></button><div id="fileActions" class="flex actions"><select id="quality" aria-label="Çıktı çözünürlüğü"><option value="2">2160 × 2160</option><option value="1">1080 × 1080</option><option value="4">3840 × 3840 · 4K</option></select><select id="fileType52" aria-label="Dosya biçimi"><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option></select><button id="save" disabled>Taslağı indir</button><button id="pack" disabled>Tümünü indir</button><button class="main" id="download" disabled>PNG indir</button><button type="button" id="share" aria-haspopup="dialog" aria-controls="shareSheet" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>Paylaş</button></div></div></header><div class="studioBar" id="studioBar" inert>
  <button id="desk" title="Projeler, şablonlar ve sürümler"><svg viewBox="0 0 24 24"><path d="M2 19V5h8l2 3h10v11zM2 10h20"/></svg>Projelerim</button>
  <span id="projName">Adsız çalışma</span>
  <button id="quickSave"><span class="wideText">Projeyi kaydet</span><span class="phoneText">Kaydet</span></button>
@@ -516,13 +534,13 @@ body.focus7 main{display:block;max-width:1100px}
  <button id="spaces81">Alanlar</button><button id="syncOpen">Bulut</button><button id="install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 6v8m-4-4h8m-6 9h4"/></svg>Ana ekrana ekle</button>
 </div>
 
-<button id="exit7" hidden>Tam ekrandan çık</button><div id="recoverArea" class="storebox" hidden><span id="restoreLabel"></span><button class="main" id="restoreLocal">Kaldığım yerden devam et</button><button id="skipLocal">Bu dosyayla başla</button></div><main>
+<button id="exit7" hidden>Tam ekrandan çık</button><div id="recoverArea" class="storebox" hidden><span id="restoreLabel"></span><button class="main" id="restoreLocal">Kaldığım yerden devam et</button><button id="tempStart9">Geçici başlat</button><button id="skipLocal">Bu dosyayla başla</button></div><main>
 <div class="editor" id="editorControls" inert>
 <div class="settings">
 <div class="top7"><h2>Stüdyo</h2><button id="jump7">Özellikler</button><button id="full7">Tam ekran</button></div>
-<div class="actions7"><button id="excel7">Excel tablosu</button><button id="chart7">Grafik ekle</button></div>
+<button id="bulk9">Excel’den toplu duyuru</button><div class="actions7"><button id="excel7">Excel tablosu</button><button id="chart7">Grafik ekle</button></div>
 
-<div class="actions7"><button id="pages80">Tüm sayfalar</button><button id="approve80">İnceleme</button></div>
+<div class="actions7"><button id="pages80">Tüm sayfalar</button><button id="approve80">Yerel inceleme</button></div>
 <button id="focus80">Kadrajı boyutlara aktar</button><button id="pool80">Fotoğraf havuzu</button>
 <dialog class="studioDialog" id="manager80"><div class="top7"><h2 id="head80">Sayfalar</h2><button id="exit80">Kapat</button></div>
 <p id="help80"></p><div id="bulk80"><div class="ops80"><button id="all80">Tümünü seç</button><button id="clear80">Seçimi kaldır</button><button id="copy80">Çoğalt</button><button id="move80">Sıraya taşı</button><button id="link80">Bantları bağla</button><button id="unlink80">Bağı ayır</button><button id="zip80" class="main">Yayın paketi</button></div></div>
@@ -540,7 +558,7 @@ body.focus7 main{display:block;max-width:1100px}
 <button id="restore7" hidden>Silinen slaytı geri al</button><button id="deckZip54">Slaytları ZIP indir</button><p id="deckHint54"></p><span id="deckStatus54" role="status"></span>
 </section>
 <section id="pro6">
-<div class="deck-heading"><h2>Yayın araçları</h2><strong>V8.0 PRO</strong></div>
+<div class="deck-heading"><h2>Yayın araçları</h2><strong>V9.0 PRO</strong></div>
 <div class="deck-actions"><button class="main" id="svg6">SVG indir</button><button id="zip6">Tümünü SVG indir</button></div>
 <label>Toplu çıktı boyutu<select id="ratio7"><option value="same">Açık slaytla aynı</option><option value="own">Her slayt kendi boyutunda</option></select></label>
 <label>PDF sayfası<select id="paper7"><option value="native">Tasarım oranı</option><option>A4</option><option>A3</option></select></label>
@@ -686,7 +704,7 @@ body.focus7 main{display:block;max-width:1100px}
 <div class="slider"><div class="flex between"><label for="edge">Çerçeve kalınlığı</label><output id="edgeVal" for="edge"></output></div><input type="range" id="edge" min="0" max="18" data-unit=" px"></div>
 <div class="cols"><div><label for="edgeColor">Çerçeve rengi</label><input type="color" id="edgeColor"></div><div><label for="barColor">Yazı zemini</label><input type="color" id="barColor"></div></div>
 <div class="slider"><div class="flex between"><label for="shadow">Gölge</label><output id="shadowVal" for="shadow"></output></div><input type="range" id="shadow" min="0" max="32" data-unit=" px"></div>
-<div><label for="photoLabel">Fotoğraf altı yazısı</label><input maxlength="105" id="photoLabel" placeholder="Örneğin okul adı"></div>
+<label><input type="checkbox" id="keep9"> Değiştirirken alt yazıyı ve efektleri koru</label><div><label for="photoLabel">Fotoğraf altı yazısı</label><input maxlength="105" id="photoLabel" placeholder="Örneğin okul adı"></div>
 <div><label for="labelAlign">Fotoğraf altı yazısının hizası</label><select id="labelAlign"><option value="left">Sola</option><option value="center">Ortaya</option><option value="right">Sağa</option></select></div>
 <div class="cols"><div><div class="slider"><div class="flex between"><label for="labelSize">Yazı boyutu</label><output id="labelSizeVal" for="labelSize"></output></div><input type="range" id="labelSize" min="10" max="36" data-unit=" px"></div></div><div><label for="labelColor">Yazı rengi</label><input type="color" id="labelColor"></div></div>
 <div class="cols"><button id="styleAll">Stili tümüne uygula</button><button id="styleReset">Stili sıfırla</button></div></div></details>
@@ -2425,7 +2443,7 @@ function resolutionUI(){
  picker.options[0].textContent=edge>2048?'2× · sınırı aşıyor':dimensions(2).join(' × ')+' · 2×';
  picker.options[1].textContent=w+' × '+h+' · 1×';
  if(picker.options[2]){
-  picker.options[2].disabled=edge>=3840;
+  picker.options[2].hidden=dimensions(2).join()==dimensions(4).join()&&chosen!==4;picker.options[2].disabled=edge>=3840;
   picker.options[2].textContent=edge>=3840?'4K · özgün boyutta':dimensions(4).join(' × ')+' · 4K'
  }
  picker.value=limited?'1':String(chosen);
@@ -3208,7 +3226,7 @@ cn.onpointermove=e=>{
 cn.onpointerup=cn.onlostpointercapture=release72;
 cn.onpointercancel=e=>{if(moving&&moving.pointer===e.pointerId)finishMove(true)};
 document.addEventListener('keydown',e=>{
- if($('space81')?.open||['projects','compose','connection','shareSheet','installHelp'].some(id=>$(id).open)||$('checks').open||$('bundle').open||historyShortcut(e)||busyEdit)return;
+ if(document.querySelector('dialog[open]')||['projects','compose','connection','shareSheet','installHelp'].some(id=>$(id).open)||$('checks').open||$('bundle').open||historyShortcut(e)||busyEdit)return;
  if(deletionShortcut(e))return;
  if(e.key==='Escape'){finishMove(true);selected=false;layerPick=[];present();return}
  if(moving)return;
@@ -3277,26 +3295,27 @@ function prettySize(bytes){
  return mb<1?Math.max(1,Math.round(bytes/1024))+' KB':mb.toLocaleString('tr-TR',{maximumFractionDigits:1})+' MB'
 }
 $('upload').onchange=async e=>{
- const at=uploadAt,list=Array.from(e.target.files).slice(0,state.count-at);
+ const at=uploadAt,slots=Array.from({length:state.count-at},(_,i)=>at+i).filter(i=>!locked(photoId(i))),total=e.target.files.length,list=Array.from(e.target.files).slice(0,slots.length);
+ if(total>slots.length&&!confirm(total+' fotoğraf seçildi, '+slots.length+' kullanılabilir alan var. İlk '+slots.length+' dosya yüklensin mi?')){e.target.value='';return}
  const original=$('keepOriginal').checked,notice=$('uploadInfo'),done=[];
  e.target.value='';
  let bad=0,before=0,after=0,scaled=0,skipped=0;
  for(const [j,f] of list.entries()){
-  const i=at+j;
+  const i=slots[j];
   if(locked(photoId(i))){skipped++;continue}
   notice.textContent='Fotoğraflar hazırlanıyor… '+(j+1)+' / '+list.length;
   try{
    const result=await photoForSlot(f,original);
    photos[i]=result.img;
    setHidden(photoId(i),false);
-   state.effects[i]={sourceTime:f.lastModified||0,uploaded:Date.now()};
+   state.effects[i]={...($('keep9').checked?state.effects[i]:{}),sample:false,sourceTime:f.lastModified||0,uploaded:Date.now()};
    for(const l of Object.values(state.layouts))Object.assign(l.frame[i],{zoom:100,x:.5,y:.5});
    before+=f.size;after+=result.bytes;scaled+=Number(result.scaled);done.push(i)
   }catch{bad++}
  }
  if(done.length){thumbs();render();autoFitFrames(done)}
  const info=[];
- if(done.length)info.push(done.length+' fotoğraf yüklendi.');
+ if(total>slots.length)info.push((total-slots.length)+' dosya kapasite nedeniyle eklenmedi.');if(done.length)info.push(done.length+' fotoğraf yüklendi.');
  if(scaled)info.push(scaled+' fotoğraf küçültüldü. '+prettySize(before)+' → '+prettySize(after));
  else if(done.length)info.push('Özgün boyut korundu.');
  if(skipped)info.push(skipped+' kilitli alan atlandı.');
@@ -3587,7 +3606,7 @@ async function storageInfo55(){
   label.textContent='Bu tarayıcıdaki görsel deposu · '+req.result.length+' ayrı görsel · '+size+' MB'
  }catch{label.textContent='Görsel deposunun boyutu okunamadı.'}
 }
-let draftQueue7=Promise.resolve(),draftRev7=null;
+let temp9=false;let draftQueue7=Promise.resolve(),draftRev7=null;
 async function storageTask(mode,data){
  if(fallback){
   if(mode==='get')return Promise.resolve(JSON.parse(localStorage.getItem(localKey)||'null'));
@@ -3602,12 +3621,12 @@ async function storageTask(mode,data){
 function storageWarning(){
  localFailure=true;statusNote('Otomatik kayıt yapılamadı. Taslağı indirin.',true)
 }
-function scheduleSave(){
+function scheduleSave(){if(temp9){statusNote('Geçici oturum · Otomatik kayıt kapalı');return}
  if(!autosaveOn)return;
  needsSave=true;revision++;clearTimeout(saveDelay);
  statusNote('Değişiklikler kaydediliyor…');saveDelay=setTimeout(flushSave,420)
 }
-async function flushSave(){
+async function flushSave(){if(temp9)return;
  if(!autosaveOn||!needsSave||busyEdit)return;
  clearTimeout(saveDelay);let v=revision;
  const data={rev:uid4(),when:Date.now(),project:exportData(false),active:activeProject,dirty:unsavedWork};
@@ -3646,7 +3665,7 @@ async function beginRecovery(){
   if(lastSaved?.project){
    $('restoreLabel').textContent='Bu cihazda '+new Date(lastSaved.when).toLocaleDateString('tr-TR')+' '+clock(lastSaved.when)+' tarihli bir taslak var.';
    $('recoverArea').hidden=false;statusNote('Kayıtlı taslak bulundu.');
-   $('restoreLocal').onclick=async()=>{
+   $('tempStart9').onclick=()=>{temp9=true;releaseEditor();statusNote('Geçici oturum · Otomatik kayıt kapalı')};$('restoreLocal').onclick=async()=>{
     try{
      $('restoreLocal').disabled=true;
      await loadProject(lastSaved.project);activeProject=lastSaved.active||null;unsavedWork=!!lastSaved.dirty;updateName();past.length=0;future.length=0;
@@ -3662,7 +3681,7 @@ async function beginRecovery(){
  releaseEditor()
 }
 $('clearLocal').onclick=async()=>{
- if(!autosaveOn){storageWarning();return}
+ if(temp9)return alert('Geçici oturumda kayıt silinmez.');if(!autosaveOn){storageWarning();return}
  if(!confirm('Bu dosyanın cihazdaki kaydı silinsin mi? Açık çalışma korunur. Bir sonraki değişiklikte yeniden kaydedilir.'))return;
  clearTimeout(saveDelay);revision++;needsSave=false;
  try{await storageTask('remove');lastSaved=null;localFailure=false;statusNote('Yerel kayıt silindi. Sonraki değişiklik kaydedilir.')}
@@ -3702,6 +3721,7 @@ function lastDate(txt){
  const names='ocak şubat mart nisan mayıs haziran temmuz ağustos eylül ekim kasım aralık'.split(' ');
  const re=/(\d{1,2})[\s./-]+([a-zçğıöşü]+|\d{1,2})[\s./-]+(20\d\d)\b/g;
  const vals=[];
+ txt=txt.replace(/\b(20\d\d)-(\d\d)-(\d\d)\b/g,'$3.$2.$1');
  for(const [,day,mon,year] of txt.toLocaleLowerCase('tr-TR').matchAll(re)){
   const m=Number(mon)||names.indexOf(mon)+1,d=new Date(+year,m-1,+day);
   if(m>0&&d.getDate()===+day&&d.getMonth()===m-1)vals.push(d.getTime())
@@ -3989,7 +4009,7 @@ async function archiveAction(fn){
  try{await fn()}catch(e){msg4('pStatus',rowError(e),true)}
  finally{archivePending=false;$('projects').inert=false}
 }
-async function saveNamed(kind='project'){
+async function saveNamed(kind='project'){if(temp9)return alert('Geçici oturumda cihaz arşivine kayıt kapalı.');
  const name=$('pName').value.trim().slice(0,90);
  if(!name){msg4('pStatus','Önce bir proje adı yazın.',true);return}
  let old=null;
@@ -4063,7 +4083,7 @@ async function listProjects(){
  const rows=await archiveTask(fallback||!localDB?'list':'summary');
  archiveList=rows.filter(r=>r.summary55||validRecord(r)).sort((a,b)=>b.stamp-a.stamp);drawList();await storageInfo55();await showBin7()
 }
-function openProjects(quick=false){
+function openProjects(quick=false){if(temp9)return alert('Geçici oturumda cihaz arşivi kapalı.');
  if(!ready||busyEdit)return;
  $('pName').value=activeProject?.name||[state.fields.title1,state.fields.title2].join(' ').trim().slice(0,90);
  $('pSearch').value='';$('pType').value='all';msg4('pStatus','');$('projects').showModal();
@@ -4164,7 +4184,7 @@ function openShare(fromWriter=false){
  $('shareNotice').textContent='Görsel hazırlanıyor…';
  $('shareThumb').hidden=true;
  const checks=review().filter(i=>i.level==='err'||i.level==='warn');
- $('shareChecks').hidden=!checks.length;$('shareChecks').open=false;
+ $('shareChecks').hidden=!checks.length;$('shareChecks').open=checks.some(x=>x.level==='err');
  $('shareSummary').textContent='Paylaşmadan önce kontrol edin ('+checks.length+')';
  $('shareWarnings').replaceChildren();
  for(const issue of checks){const li=document.createElement('li');li.textContent=issue.note;$('shareWarnings').append(li)}
@@ -4521,9 +4541,9 @@ function draftHTML(){
  root.querySelector('#alignLines').replaceChildren();root.querySelector('#historyNotice').textContent='';
  root.querySelector('#deleteSelection').disabled=true;
  for(const id of ['undo','redo']){let b=root.querySelector('#'+id);b.disabled=true;b.title=id==='undo'?'Geri al':'İleri al'}
- const data=exportData(true);
+ root.querySelector('#bulkDialog9')?.remove();const data=exportData(true);
  for(const page of [data,...(data.deck?.others||[])]){
-  if(page.state.logoHidden)page.logoData=null;
+  sanitize9(page.state);if(page.state.logoHidden)page.logoData=null;
   if(page.state.hidden?.logo2)page.logo2Data=null
  }
  root.querySelector('#files').textContent=JSON.stringify([...src.slice(0,3),...Array(9).fill(null)]);
@@ -6231,7 +6251,9 @@ function dates80(rows){
  const issues=[],slots=new Set(),seen=new Set(),head=rows[0].map(x=>String(x).trim().toLocaleLowerCase('tr'));
  rows.slice(1).forEach((r,k)=>{
  const ids=['tarih','saat','sınıf'].map(w=>head.findIndex(h=>h.includes(w)));
- if(ids.every(i=>i>=0)){const slot=ids.map(i=>r[i]).join('|');if(slots.has(slot))issues.push((k+2)+'. satır · sınıf ve oturum çakışıyor');slots.add(slot)}
+ if(ids.every(i=>i>=0)){const clean=v=>String(v??'').trim().toLocaleLowerCase('tr-TR').replace(/\s+/g,' ');
+ const [dt,hr,cl]=ids.map(i=>clean(r[i]));
+ const slot=[lastDate(dt)??dt,hr.replace('.',':').padStart(5,'0'),cl.replace(/\.?\s*sınıf/g,'').replace(/\s/g,''),...head.map((h,j)=>/şube|okul|oturum/.test(h)?clean(r[j]):'')].join('|');if(slots.has(slot))issues.push((k+2)+'. satır · sınıf ve oturum çakışıyor');slots.add(slot)}
  const key=r.map(x=>x.trim().toLocaleLowerCase('tr')).join('|');
  if(seen.has(key))issues.push((k+2)+'. satır tekrar ediyor');seen.add(key);
  r.forEach((x,i)=>{
@@ -6710,7 +6732,7 @@ function inspect7(add){
    c.rows.forEach((r,i)=>r.forEach((v,j)=>{
     if(!String(v).trim()||/\[[^\]]+\]/.test(v))warn((i+1)+'. satır, '+(j+1)+'. sütun eksik')
    }));
-   if(c.kind==='table')dates80(c.rows).forEach(warn);if(c.kind==='table'&&objects[id]?.w/900*22<15)warn('Tablo yazısı küçük. Daha az satıra bölün.')
+   if(c.kind==='table'&&c.exam!==false)dates80(c.rows).forEach(warn);if(c.kind==='table'&&objects[id]?.w/900*22<15)warn('Tablo yazısı küçük. Daha az satıra bölün.')
   }
   if(c.kind==='stat'&&[c.value,c.label,c.period].some(v=>/\[[^\]]+\]/.test(v)))warn('Örnek değer kaldı.');
   ctx.save();
@@ -6814,7 +6836,7 @@ async function xlsx7(file,sheet80=0){
    const ref=c.getAttribute('r'),type=c.getAttribute('t'),n=formats[+c.getAttribute('s')],pattern=custom.get(n)||'';
    let val=c.querySelector('v')?.textContent??c.querySelector('is')?.textContent??'';
    if(val==='')continue;
-   if(!/^[A-Z]\d+$/.test(ref))continue;
+   if(!/^[A-Z]+\d+$/.test(ref))continue;
    if(type==='s')val=shared[+val];
    else if(!type||type==='n'){
     const date=n>=14&&n<=17||n===22||/[dy]/i.test(pattern),time=n>=18&&n<=22||/h:/i.test(pattern);
@@ -6823,7 +6845,7 @@ async function xlsx7(file,sheet80=0){
      val=[date?iso.slice(0,10).split('-').reverse().join('.'):null,time?iso.slice(11,16):null].filter(Boolean).join(' ')
     }
    }
-   r[ref.charCodeAt(0)-65]=val
+   const ci=[...ref.match(/^[A-Z]+/)[0]].reduce((v,c)=>26*v+c.charCodeAt(0)-64,0)-1;if(ci<256)r[ci]=val
   }if(r.length)result.push(r.join('\t'))
  }
  return result.join('\n')
@@ -6851,6 +6873,72 @@ $('sheet7').onchange=async e=>{
  }catch(err){$('dataStatus7').textContent='Okunamadı. Hücreleri kopyalayıp yapıştırın. '+err.message}
  finally{$('doData7').disabled=false}
 };
+function parse9(raw,sep){
+ const rows=[];let row=[],field='',quote=false;
+ for(let i=0;i<raw.length;i++){
+  const ch=raw[i];
+  if(ch==='"'&&(quote||!field)){if(quote&&raw[i+1]==='"'){field+='"';i++}else quote=!quote}
+  else if(!quote&&(ch===sep||ch==='\n')){row.push(field.trim());field='';if(ch==='\n'){if(row.some(Boolean))rows.push(row);row=[]}}
+  else field+=ch
+ }
+ if(quote)throw Error('Kapanmamış tırnak var.');
+ row.push(field.trim());if(row.some(Boolean))rows.push(row);return rows
+}
+const bulk9=document.createElement('dialog');bulk9.id='bulkDialog9';document.body.append(bulk9);
+bulk9.innerHTML=`<div class="top7"><h2>Toplu duyuru</h2><button id="closeBulk9">Kapat</button></div>
+<p>İlk satır sütun adları olmalı. Her satırdan, açık tasarımın kurum bandı ve boyutlarıyla bir duyuru oluşturulur. Mevcut slaytlar korunur.</p>
+<input type="file" id="bulkFile9" accept=".xlsx,.csv,.tsv,.txt" aria-label="Excel veya CSV">
+<textarea id="raw9" rows="5" style="width:100%" aria-label="Duyuru satırları" placeholder="Okul | İlçe | Tarih | Etkinlik | Açıklama"></textarea>
+<button id="map9">Sütunları eşleştir</button><button id="example9">Örnek veri</button>
+<label>Satırlarla eşleştirilecek fotoğraflar (isteğe bağlı)<input type="file" accept="image/*" multiple id="pics9"></label><div id="bulkFields9"></div><label><input type="checkbox" id="frame9"> Her duyuruya boş fotoğraf alanı ekle</label>
+<p id="bulkPreview9" role="status"></p><button id="create9" disabled>Slaytları ekle</button>`;
+let rows9=[];
+const columns9=[['title1','Başlık',/etkinlik|başlık|kurs|ders/],['title2','İkinci satır',/okul|kurum/],['date','Tarih',/tarih/],['summary','Kısa bilgi',/ilçe|saat|özet/],['caption','Açıklama',/açıklama|haber/],['pic','Görsel dosya adı',/fotoğraf|görsel/],['qr','QR bağlantısı',/bağlantı|url|^qr$/]];
+function preview9(){
+ const list=rows9.slice(1).map(r=>Object.fromEntries(columns9.map(([k])=>[k,r[$('map9'+k).value]||''])));
+ const names=new Set([...$('pics9').files].map(f=>f.name));
+ const bad=list.findIndex(r=>!r.title1||Object.values(r).some(t=>t.length>=5000)||r.date&&!lastDate(r.date)||r.pic&&!names.has(r.pic)||r.qr&&!/^https:\/\//i.test(r.qr));
+ $('create9').disabled=bad>=0||!list.length;
+ $('bulkPreview9').textContent=bad>=0?(bad+2)+'. satırda başlık, tarih, uzunluk, görsel adı veya HTTPS bağlantısını kontrol edin.':list.map((r,i)=>(i+1)+'. '+Object.values(r).filter(Boolean).join(' • ')).join('\n');return list
+}
+function resetBulk9(){$('create9').disabled=true;$('bulkFields9').replaceChildren();$('bulkPreview9').textContent=''}
+$('raw9').oninput=resetBulk9;
+function map9(){
+ resetBulk9();try{
+ const raw=$('raw9').value.trimEnd(),sep=['\t','|',';',','].find(x=>raw.split('\n')[0].includes(x));
+ if(!sep)throw Error('En az iki sütun gerekli.');
+ rows9=parse9(raw,sep);const h=rows9[0];
+ if(rows9.length<2||rows9.length>51)throw Error('1–50 satır seçin.');
+ for(const [k,t,re] of columns9){
+ const l=node7('label',t),sel=node7('select','');sel.id='map9'+k;sel.add(new Option('Boş bırak','-1'));
+ h.forEach((x,i)=>sel.add(new Option(x||'Sütun '+(i+1),i)));
+ let idx=h.findIndex(x=>re.test(x.toLocaleLowerCase('tr-TR')));sel.value=String(idx<0&&k==='title1'?0:idx);
+ sel.onchange=preview9;l.append(sel);$('bulkFields9').append(l)}
+ preview9()
+ }catch(e){$('bulkPreview9').textContent=e.message}
+}
+$('map9').onclick=map9;$('example9').onclick=()=>{$('raw9').value='Okul|İlçe|Tarih|Etkinlik|Açıklama\nÖrnek Okul A|Merkez|04.01.2027|Ölçme Semineri|Örnek duyuru\nÖrnek Okul B|Çınarcık|05.01.2027|Madde Yazımı|Örnek duyuru';map9()};
+$('bulkFile9').onchange=async e=>{const f=e.target.files[0];if(!f)return;resetBulk9();e.target.value='';try{if(f.size>12000000)throw Error('12 MB sınırı aşıldı.');$('raw9').value=/\.xlsx$/i.test(f.name)?await xlsx7(f):await f.text();map9()}catch(e){$('bulkPreview9').textContent=e.message}};
+$('bulk9').onclick=()=>bulk9.showModal();$('closeBulk9').onclick=()=>bulk9.close();
+
+$('pics9').onchange=()=>{if($('map9title1'))preview9()};
+$('create9').onclick=async()=>{
+ const list=preview9();if($('create9').disabled||!confirm(list.length+' slayt eklensin mi?'))return;
+ const files=new Map([...$('pics9').files].map(f=>[f.name,f])),cache=new Map(),pages=[];
+ if(files.size!==$('pics9').files.length){$('bulkPreview9').textContent='Aynı adlı dosyaları yeniden adlandırın.';return}
+ const frame=$('frame9').checked;bulk9.inert=true;bulk9.oncancel=e=>e.preventDefault();
+ try{
+ for(const {pic,qr,...r} of list){
+  const p=page7(),s=p.state;Object.assign(s.fields,r);s.count=1;s.noPhoto=!frame&&!pic;s.title80=[r.title1,r.title2].filter(Boolean).join(' • ').slice(0,80);
+  if(pic){if(!cache.has(pic))cache.set(pic,(await photoForSlot(files.get(pic),false)).img);p.photos[0]=cache.get(pic)}
+  if(qr){qrMatrix(qr);s.odmCards={extra1:{kind:'qr',value:qr}};s.added=['extra1'];s.fields.extra1='QR kod';s.nextNumber=2;s.textFrames={[s.format]:{extra1:{scale:.72}}};s.positions[s.format]={extra1:{x:850,y:s.format-265}}}
+  pages.push(p);$('bulkPreview9').textContent=pages.length+' / '+list.length+' hazırlanıyor…'
+ }
+ insert7(pages);bulk9.close();resetBulk9();$('raw9').value='';$('pics9').value='';statusNote(pages.length+' slayt eklendi. Yerleşimi ve QR konumlarını kontrol edin.')
+ }catch(e){$('bulkPreview9').textContent=(pages.length+2)+'. satırı kontrol edin. '+e.message}
+ finally{bulk9.inert=false;bulk9.oncancel=null}
+};
+
 function page7(){
  const s=fresh();s.noPhoto=true;s.quality=state.quality;s.format=state.format;s.channel=state.channel;s.custom=state.custom?.slice();
  for(const key of ['bannerStyle','brandLock','noBanner','logoPct','logo2Pct','logoHidden','commonBackground','backgrounds','leaves'])if(state[key]!=null)s[key]=structuredClone(state[key]);
@@ -6877,7 +6965,7 @@ function tablePages7(title,rows,limit){
  groups.push(group);
  return groups.map((batch,i)=>{
   const p=page7(),s=p.state,key='extra1';
-  s.fields[key]=title+(groups.length>1?' · '+(i+1)+' / '+groups.length:'');s.nextNumber=2;s.added=[key];s.z=[key];s.odmCards={[key]:{kind:'table',title:s.fields[key],rows:batch}};
+  s.fields[key]=title+(groups.length>1?' · '+(i+1)+' / '+groups.length:'');s.nextNumber=2;s.added=[key];s.z=[key];s.odmCards={[key]:{kind:'table',title:s.fields[key],exam:$('exam80').checked,rows:batch}};
   p.current=key;const h=table7(s.odmCards[key],false);
   const scale=Math.min(1.1,(s.format-300)/h);
   s.textFrames={[s.format]:{[key]:{scale}}};s.positions[s.format]={[key]:{x:(1080-900*scale)/2,y:180+Math.max(0,(s.format-300-h*scale)/2)}};
@@ -6888,9 +6976,9 @@ $('doData7').onclick=()=>{
  try{
   const title=$('dataTitle7').value.trim(),kind=$('kind7').value,raw=$('rows7').value.trim(),first=raw.split('\n')[0],sep=['\t','|',';',','].find(s=>first.includes(s));
   if(!title||!sep)throw Error('Başlık ve en az iki sütun gerekli.');
-  let rows=raw.split(/\r?\n/).filter(x=>x.trim()).map(r=>r.split(sep).map(v=>v.trim()));
+  let rows=parse9(raw,sep);
   const cols=$('cols80').value.trim().toUpperCase();
-  if(cols){if(!/^[A-Z](,[A-Z]){1,3}$/.test(cols))throw Error('A,C,B gibi 2–4 sütun seçin.');rows=rows.map(r=>cols.split(',').map(c=>r[c.charCodeAt(0)-65]||''))}
+  if(cols){if(!/^[A-Z]{1,2}(,[A-Z]{1,2}){1,3}$/.test(cols))throw Error('A,C,B gibi 2–4 sütun seçin.');rows=rows.map(r=>cols.split(',').map(c=>r[[...c].reduce((v,x)=>26*v+x.charCodeAt(0)-64,0)-1]||''))}
   if(kind==='table'&&$('exam80').checked){const errs=dates80(rows);if(errs.length)throw Error(errs.slice(0,6).join(' • '))}
   if(rows.length<2||rows.length>201||rows[0].length>4||rows.some(r=>r.length!==rows[0].length||r.some(v=>!v||v.length>60)))throw Error('1–200 satır, eşit sayıda dolu sütun ve en fazla 60 karakterlik hücreler kullanın.');
   if(kind==='table'){
@@ -6938,18 +7026,22 @@ function plot7(c,w,h){
 }
 
 function json7(data,name){download(new Blob([JSON.stringify(data)],{type:'application/json'}),name)}
-function download7(row,clean){
+function sanitize9(s){s.effects??={};
+ for(const k of Object.keys(s.fields))if((s.hidden?.[k])){s.fields[k]='';if(s.odmCards)delete s.odmCards[k]}
+ for(let i=0;i<9;i++)if(s.noPhoto||i>=s.count||s.hidden?.['photo'+i])delete s.effects[i];
+}
+function download7(row,clean,returnOnly=false){
  const r=structuredClone(row);r.base=null;
  if(clean){
   const v=r.versions[0],assets=[],data=v.data;delete data.studio80;
   for(const p of [data,...(data.deck?.others||[])]){
-   p.photos=p.photos.map((val,i)=>i>=p.state.count||p.state.noPhoto||p.state.hidden?.['photo'+i]?null:val);
+   sanitize9(p.state);p.photos=p.photos.map((val,i)=>i>=p.state.count||p.state.noPhoto||p.state.hidden?.['photo'+i]?null:val);
    if(p.state.logoHidden)p.logoData=null;if(p.state.hidden?.logo2)p.logo2Data=null
   }
   archiveImages54(data,x=>{if(x==null)return null;let i=assets.indexOf(r.assets[x]);if(i<0)i=assets.push(r.assets[x])-1;return i});
   r.assets=assets;r.versions=[v];v.thumb=''
  }else if(!confirm('Bu dosya eski sürümleri ve gizli fotoğrafları içerir. İndirilsin mi?'))return;
- json7(r,r.name.replace(/[^\p{L}\d_-]+/gu,'_')+'.cinar.json')
+ if(returnOnly)return r;json7(r,r.name.replace(/[^\p{L}\d_-]+/gu,'_')+'.cinar.json')
 }
 const trashPrefix7='cinar7/bin/';
 function binStore7(action,key,data){
@@ -7192,7 +7284,7 @@ init().catch(err=>{console.error(err);$('warn').textContent='Şablon yüklenemed
  document.body.append(d);
  d.innerHTML=`<div class="line81"><h2 id="title81">Çalışma alanları</h2><button id="close81">Kapat</button></div>
  <p id="info81" role="status"></p>
- <form id="auth81">
+ <form id="auth81"><label><input id="temp81" type="checkbox"> Geçici oturum · Cihaza otomatik kaydetme</label>
  <p>Buluta kaydetmek için e-posta adresinizi doğrulayın. Cihazdaki arşiviniz otomatik olarak gönderilmez.</p>
  <label>E-posta<input type="email" required id="mail81" autocomplete="username"></label>
  <label>Şifre<input type="password" required minlength="8" id="pass81" autocomplete="current-password" placeholder="En az 8 karakter"></label>
@@ -7200,14 +7292,14 @@ init().catch(err=>{console.error(err);$('warn').textContent='Şablon yüklenemed
  <small>İlk kullanımda hesap oluşturun. E-postadaki doğrulama bağlantısını açtıktan sonra giriş yapın.</small></form>
  <div id="user81" hidden>
  <div class="line81"><strong id="identity81"></strong><button id="out81">Çıkış yap</button></div>
- <div class="line81"><button id="mine81">Kişisel</button><button id="team81">Ortak</button><button hidden id="admin81">Üyeler</button><button id="refresh81">Yenile</button></div>
- <p id="note81"></p>
- <div id="upload81" hidden><label>Proje adı<input maxlength="90" id="name81" placeholder="Tasarımınıza ad verin"></label><button class="go81" id="save81"></button></div>
+ <div id="tabs9" class="line81"><button id="mine81">Kişisel</button><button id="team81">Ortak</button><button id="cal81">Takvim</button><button id="bin81">Çöp kutusu</button><button hidden id="admin81">Üyeler</button><button id="refresh81">Yenile</button></div>
+ <input type="search" id="find81" placeholder="Ad veya tarih ara" aria-label="Bulutta ara"><p id="note81"></p>
+ <div id="upload81" hidden><label>Proje adı<input maxlength="90" id="name81" placeholder="Tasarımınıza ad verin"></label><label id="fullLabel81"><input type="checkbox" id="full81"> Gizli içerik ve notlarla tam proje</label><button class="go81" id="save81"></button></div>
  <button id="ask81" hidden>Üyelik isteği gönder</button><div id="items81"></div>
- <small>Buluta yalnızca burada kaydettiğiniz kopyalar gider. Çıkış yaptığınızda açık tasarım ve cihazdaki otomatik kayıtlar kalır. Ortak cihazlarda kişisel tasarım açmayın.</small>
+ <small>Buluta yalnızca burada kaydettiğiniz kopyalar gider. Normal oturumda çıkıştan sonra cihaz kayıtları kalır. Geçici oturumda çıkış açık taslağı kapatır. Ortak cihazlarda kişisel tasarım açmayın.</small>
  </div>`;
  const el=n=>$(n+'81'),info=s=>el('info').textContent=s,show=(n,b)=>el(n).hidden=!b;
- let user=null,admin=false,area='mine',wait=false;
+ let user=null,admin=false,area='mine',wait=false,last9='mine',pending9=null,renew9=null,source9=null;
  const key='AIzaSyBEd9E1UJvRrc4iJDqDlv8DrwTXlx4R8t4',db='https://yalova-odm-sosyal-medya-default-rtdb.europe-west1.firebasedatabase.app/';
  const err=s=>{throw Error(s)};
  async function http(url,method='GET',body){
@@ -7225,12 +7317,22 @@ init().catch(err=>{console.error(err);$('warn').textContent='Şablon yüklenemed
   return data
  }
  const auth=(op,b)=>http('https://identitytoolkit.googleapis.com/v1/accounts:'+op+'?key='+key,'POST',b);
- function api(path,method,body){
-  if(!user||Date.now()>=user.expires){logout();err('Oturum süresi doldu. Tekrar giriş yapın.')}
+ async function api(path,method,body){
+  if(!user)err('Tekrar giriş yapın.');
+  if(Date.now()>=user.expires){
+   const u=user;
+   if(!renew9)renew9=(async()=>{
+    const res=await fetch('https://securetoken.googleapis.com/v1/token?key='+key,{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:u.refreshToken}),signal:AbortSignal.timeout(20000)});
+    if(!res.ok){if(res.status===400||res.status===401)logout();err('Oturum yenilenemedi. Bağlantıyı veya girişinizi kontrol edin.')}
+    const t=await res.json();if(u!==user||!t.id_token)err('Oturumu kontrol edin.');
+    Object.assign(u,{token:t.id_token,refreshToken:t.refresh_token||u.refreshToken,expires:Date.now()+(+t.expires_in-30)*1000})
+   })().finally(()=>renew9=null);
+   await renew9
+  }
   return http(db+path+'.json?auth='+encodeURIComponent(user.token),method,body)
  }
  function logout(){
-  user=null;admin=false;area='mine';el('auth').reset();el('items').replaceChildren();el('identity').textContent='';el('name').value='';
+  user=null;admin=false;area='mine';source9=null;pending9=null;last9='mine';el('find').value='';show('items',true);el('auth').reset();el('items').replaceChildren();el('identity').textContent='';el('name').value='';
   show('user',false);show('auth',true);show('admin',false);info('Çıkış yapıldı.')
  }
  async function run(fn){
@@ -7241,23 +7343,24 @@ init().catch(err=>{console.error(err);$('warn').textContent='Şablon yüklenemed
  const on=(n,fn)=>el(n).onclick=()=>run(fn);
  el('close').onclick=()=>d.close();d.oncancel=e=>{if(wait)e.preventDefault()};
  d.onclose=()=>{el('pass').value='';el('items').replaceChildren()};
- el('spaces').onclick=()=>{if(!d.open)d.showModal();info('');if(user){el('name').value=activeProject?.name||'';run(()=>view('mine'))}};
+ el('spaces').onclick=()=>{el('temp').checked=temp9;el('temp').disabled=temp9;if(!d.open)d.showModal();info('');if(user){el('name').value=activeProject?.name||source9?.name||'';run(()=>view('mine'))}};
  async function login(create){
   if(!el('auth').reportValidity()){info('E-posta ve şifreyi kontrol edin.');return}
   const email=el('mail').value.trim(),password=el('pass').value;el('pass').value='';
-  const {idToken,localId,expiresIn}=await auth(create?'signUp':'signInWithPassword',{email,password,returnSecureToken:true});
+  const {idToken,localId,expiresIn,refreshToken}=await auth(create?'signUp':'signInWithPassword',{email,password,returnSecureToken:true});
   const {users}=await auth('lookup',{idToken});
   if(!users[0].emailVerified){
    await auth('sendOobCode',{requestType:'VERIFY_EMAIL',idToken});
    info('Doğrulama e-postası gönderildi. Gereksiz klasörünü de kontrol edin. Bağlantıyı açtıktan sonra yeniden giriş yapın.');return
   }
-  user={uid:localId,email:users[0].email,token:idToken,expires:Date.now()+(Number(expiresIn||3600)-30)*1000};
+  if(el('temp').checked&&!temp9){if(needsSave||localFailure)err('Önce açık taslağı güvenle kaydedin.');temp9=true;statusNote('Geçici oturum · Otomatik kayıt kapalı')}
+  user={refreshToken,uid:localId,email:users[0].email,token:idToken,expires:Date.now()+(Number(expiresIn||3600)-30)*1000};
   el('identity').textContent=user.email;el('name').value=activeProject?.name||'';show('auth',false);show('user',true);
   try{await api('adminCheck');admin=true}catch(e){if(!user||!e.message.startsWith('Erişim'))throw e;admin=false}
   show('admin',admin);await view('mine')
  }
  el('auth').onsubmit=e=>{e.preventDefault();run(()=>login(false))};
- on('join',()=>login(true));on('out',logout);
+ on('join',()=>login(true));on('out',()=>{if(temp9){if(confirm('Geçici tasarım kapatılacak. Kaydettiğinizden emin misiniz?')){logout();location.reload()}else info('')}else logout()});
  on('reset',async()=>{if(!el('mail').reportValidity()){info('E-posta adresinizi yazın.');return}
  await auth('sendOobCode',{requestType:'PASSWORD_RESET',email:el('mail').value.trim()});info('Kayıtlı adresinize gelen şifre sıfırlama bağlantısını kontrol edin.')});
  function line(title,actions){
@@ -7269,7 +7372,7 @@ init().catch(err=>{console.error(err);$('warn').textContent='Şablon yüklenemed
  const good=id=>/^[A-Za-z0-9_-]{6,128}$/.test(id);
  async function view(next){
   area=next;el('items').replaceChildren();show('upload',false);show('ask',false);
-  for(const n of ['mine','team','admin'])el(n).setAttribute('aria-pressed',String(n===area));
+  show('find',false);el('find').value='';for(const n of ['mine','team','admin','cal','bin'])el(n).setAttribute('aria-pressed',String(n===area));
   el('note').textContent='';info('');
   if(area==='admin'&&admin){
    const [requests,members]=await Promise.all([api('requests'),api('members')]);
@@ -7285,44 +7388,105 @@ init().catch(err=>{console.error(err);$('warn').textContent='Şablon yüklenemed
    }]]);
    if(!el('items').children.length)info('Üye veya bekleyen istek yok.');return
   }
-  if(area==='team'&&!admin&&await api('members/'+user.uid)!==user.email){
+  if(area==='mine'||area==='team')last9=area;
+  if((area==='team'||area==='cal'||area==='bin'&&last9==='team')&&!admin&&await api('members/'+user.uid)!==user.email){
    const pending=await api('requests/'+user.uid);
    el('note').textContent=pending?'Üyelik isteğiniz yönetici onayı bekliyor.':'Ortak alan için yöneticinin onayı gerekir. İstek gönderdiğinizde e-posta adresiniz yöneticiye iletilir.';
    show('ask',!pending);return
   }
-  const mine=area==='mine';el('note').textContent=mine?'Bu bulut kayıtlarını yalnızca sizin hesabınız açabilir.':'Onaylı üyeler tasarımları açabilir ve düzenleyip yeni kopyalar kaydedebilir.';
-  el('save').textContent=mine?'Kişisel alana kopyala':'Ortak alanda paylaş';
-  const list=await api(where()+'/index');show('upload',true);
-  for(const [id,item] of Object.entries(list||{}).sort(([a],[b])=>b.localeCompare(a))){
-   if(!good(id)||typeof item?.value!=='string')continue;
-   const actions=[['Aç',async()=>{
-    if(!confirm('Açık taslak değişecek. Bu kopya cihazda otomatik kaydedilecek. Devam edilsin mi?')){info('');return}
-    const rec=await api(where()+'/records/'+id);
+  const team=area==='team'||area==='cal'||area==='bin'&&last9==='team',bin=area==='bin',cal=area==='cal';
+  const base=team?'team':'personal/'+user.uid,trash=team?'binTeam':'binPersonal/'+user.uid;
+  el('note').textContent=bin?(team?'Ortak':'Kişisel')+' çöp kutusu • Geri yükleyene kadar kayıtlar saklanır ve kota kullanır.':cal?'Onaylanan sürümler • Planlama listesi, otomatik gönderim yapmaz.':team?'Ortak alan • Yeni kopyalar incelemeye açılır. Varsayılan paylaşımda gizli öğeler ve proje notları çıkarılır.':'Kişisel alan • Tam kopyalar yalnızca hesabınıza açıktır.';
+  const [list,deleted,flow]=await Promise.all([api(base+'/index'),api(trash),team?api('workflow'):null]);
+  show('find',true);show('upload',!cal&&!bin);show('fullLabel',team);el('full').checked=false;
+  el('save').textContent=team?'Ortak alanda paylaş':'Kişisel alana kopyala';
+  const planOf=id=>{try{return JSON.parse(flow?.[id]?.plan||'{}')||{}}catch{return {}}};
+  const sorted=Object.entries(list||{}).filter(([id,it])=>good(id)&&typeof it?.value==='string'&&!!deleted?.[id]===bin&&(!cal||flow?.[id]?.decision?.kind==='approved')).sort(([a],[b])=>cal?String(planOf(a).day||'z').localeCompare(String(planOf(b).day||'z')):b.localeCompare(a));
+  for(const [id,item] of sorted){
+   const own=admin||user.uid===item.by,entry=flow?.[id]||{},plan=planOf(id),decision=entry.decision;
+   const actions=[];
+   if(!bin)actions.push(['Aç',async()=>{
+    if(!confirm(temp9?'Açık geçici taslak değişecek. Devam edilsin mi?':'Bu kopya açık taslağın yerine bu cihazda otomatik kaydedilecek. Devam edilsin mi?')){info('');return}
+    const rec=await api(base+'/records/'+id);
     const r=JSON.parse(rec?.value||'null',(k,v)=>['__proto__','constructor','prototype'].includes(k)?undefined:v);
     if(!validRecord(r)||r.kind!=='project'||r.versions.length!==1)err('Proje doğrulanamadı.');
     const before=snapshot();try{await loadProject(unpackRecord(r,0))}catch{restoreShot(before);err('Proje açılamadı.')}
-    setActive(null);unsavedWork=true;updateName();replaceSession();d.close();statusNote(r.name+' kopyası açıldı.')
-   }]];
-   if(admin||item.by===user.uid)actions.push(['Sil',async()=>{
-    if(confirm(item.value+' buluttan kalıcı olarak silinsin mi?'))await api(where(),'PATCH',{['records/'+id]:null,['index/'+id]:null});await view(area)
+    setActive(null);source9={name:r.name,id,team};unsavedWork=true;updateName();replaceSession();d.close();statusNote(r.name+' • Yeni kopya olarak açıldı.')
    }]);
-   line(item.value,actions)
+   if(team&&!bin)actions.push(['İncele',()=>detail9(id,item,entry,plan)]);
+   if(own&&!cal)actions.push([bin?'Geri yükle':'Çöpe taşı',async()=>{
+    if(confirm(item.value+(bin?' geri yüklensin mi?':' çöp kutusuna taşınsın mı?')))await api(trash+'/'+id,bin?'DELETE':'PUT',bin?undefined:{'.sv':'timestamp'});await view(area)
+   }]);
+   const status=decision?.kind==='approved'?'Onaylandı':decision?'Düzeltme':'İncelemede';
+   line(item.value+(team?'\n'+status+' · '+Object.keys(entry.messages||{}).length+' yorum':'')+(plan.day?'\n'+String(plan.day).replace('T',' ')+' · '+plan.channel+' · '+plan.owner+(plan.url?' · Yayımlandı':' · Planlandı'):''),actions)
   }
-  if(!el('items').children.length)info('Bu alanda kayıtlı tasarım yok.')
+  if(!sorted.length)info(bin?'Çöp kutusu boş.':cal?'Henüz onaylanmış tasarım yok.':'Bu alanda kayıtlı tasarım yok.');
+  el('find').oninput=()=>{const q=el('find').value.toLocaleLowerCase('tr-TR');for(const row of el('items').children)row.hidden=!row.textContent.toLocaleLowerCase('tr-TR').includes(q)}
+ }
+ function detail9(id,item,entry,plan){
+  info('');show('find',false);show('upload',false);el('items').replaceChildren();el('note').textContent=item.value+'\nKayıt '+id.slice(-8)+' · Hazırlayan '+item.by.slice(-6);
+  const box=el('items'),note=t=>box.append(node7('p',t)),path='workflow/'+id+'/';
+  const field=(label,value='',type='text',max=200)=>{const l=node7('label',label),i=document.createElement(type==='area'?'textarea':'input');if(type!=='area')i.type=type;i.maxLength=max;i.value=value;l.append(i);box.append(l);return i};
+  line('Sürüm incelemesi',[['Listeye dön',()=>view(area)],['Ön izleme',async()=>{
+   const rec=await api('team/records/'+id),row=JSON.parse(rec.value);if(!validRecord(row))err('Kayıt okunamadı.');
+   const data=unpackRecord(row,0),pages=[...(data.deck?.others||[])];pages.splice(data.deck?.active||0,0,data);
+   for(const [i,p] of pages.entries()){
+    const page={...p,overrideLogo:await getPhoto(p.logoData),overrideLogo2:await getPhoto(p.logo2Data),photos:await Promise.all(p.photos.map(getPhoto))};
+    const can=withSlide54(page,()=>renderChannel(null,'thumb').canvas);can.style.cssText='width:100%;height:auto';can.setAttribute('aria-label','Slayt '+(i+1));box.append(can)
+   }
+   info('Ön izleme listenin altında.')
+  }]]);
+  for(const m of Object.values(entry.messages||{}).sort((a,b)=>a.time-b.time))note(m.uid.slice(-6)+' · '+new Date(m.time).toLocaleString('tr-TR')+'\n'+m.text);
+  const dec=entry.decision;
+  if(dec)note((dec.kind==='approved'?'Onaylandı':'Düzeltme istendi')+' · '+dec.uid.slice(-6)+' · '+new Date(dec.time).toLocaleString('tr-TR')+'\n'+dec.text);
+  const comment=field('Yorum veya karar gerekçesi','','area',800);
+  const send=async kind=>{
+   const text=comment.value.trim();if(!text&&kind!=='approved')err('Bir açıklama yazın.');
+   if(kind!=='comment'&&!confirm('Karar bu kopya için kesinleşir. Düzenleme yeni kopya gerektirir. Devam edilsin mi?')){info('');return}
+   await api(path+(kind==='comment'?'messages/'+uid4():'decision'),'PUT',{kind,text,uid:user.uid,time:{'.sv':'timestamp'}});await view(area);info('Kaydedildi.')
+  };
+  const actions=[['Yorum ekle',()=>send('comment')]];
+  if(admin&&!dec)actions.push(['Onayla',()=>send('approved')],['Düzeltme iste',()=>send('return')]);
+  line('',actions);
+  if(dec?.kind==='approved'){
+   note('Yayın takvimi · Türkiye saati. Paylaşımı seçtiğiniz platformda tamamlayın.');
+   const fields={day:field('Tarih ve saat',plan.day,'datetime-local'),channel:field('Kanal',plan.channel||'Instagram'),owner:field('Sorumlu',plan.owner),alt:field('Alternatif görsel açıklaması',plan.alt,'area',600),url:field('Yayın bağlantısı · yayımlanınca girin',plan.url,'url',600)};
+   if(!admin)for(const i of Object.values(fields))i.readOnly=true;
+   else line('',[['Planı kaydet',async()=>{
+    const p=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));
+    if(!p.day||!p.channel||!p.owner)err('Tarih, kanal ve sorumlu gerekli.');
+    if(p.url&&(!fields.url.checkValidity()||!p.url.startsWith('https://')))err('Geçerli bir HTTPS bağlantısı girin.');
+    await api(path+'plan','PUT',JSON.stringify(p));await view('cal');info('Yayın planı güncellendi.')
+   }]])
+  }
  }
  on('ask',async()=>{await api('requests/'+user.uid,'PUT',user.email);await view('team')});
- for(const n of ['team','mine','admin'])on(n,()=>view(n));
- on('refresh',()=>view(area));
+ for(const n of ['team','mine','admin','cal','bin'])on(n,()=>view(n));
+ on('refresh',async()=>{
+  try{await api('adminCheck');admin=true}catch(e){if(!user||!e.message.startsWith('Erişim'))throw e;admin=false}
+  show('admin',admin);await view(area==='admin'&&!admin?'mine':area)
+ });
  on('save',async()=>{
   const name=el('name').value.trim();if(!name)err('Proje adı yazın.');
-  const team=area==='team';
-  if(!confirm((team?'Tüm onaylı üyeler bu kopyayı görebilir. ':'Bu kopya kişisel hesabınıza yüklenecek. ')+'Tüm slaytlar, gizli ve kullanılmayan fotoğraflar ile proje notları dahil edilir. Devam edilsin mi?')){info('');return}
-  const record=makeRecord(name,'project',null),value=JSON.stringify(record);
-  if(value.length>14500000||new Blob([JSON.stringify(value)]).size>15500000)err('Proje büyük. Kullanılmayan fotoğrafları temizleyin veya slaytları ayrı kaydedin.');
-  const id=Date.now()+'-'+uid4(),by=user.uid;
-  await api(where(),'PATCH',{['records/'+id]:{by,value},['index/'+id]:{by,value:name+' · '+new Date().toLocaleString('tr-TR')}});
-  await view(area);info('Yeni kopya kaydedildi. Önceki kayıtlar korundu.')
+  const team=area==='team',full=!team||el('full').checked;
+  let record=makeRecord(name,'project',null);
+  if(!full)record=download7(record,true,true);
+  const value=JSON.stringify(record),bytes=new Blob([value]).size;
+  if(bytes>9500000)err('Kayıt '+(bytes/1e6).toFixed(2)+' MB. Güvenli sınır 9,5 MB. Kullanılmayan fotoğrafları temizleyin veya slaytları ayırın. Tasarım korunuyor.');
+  const warn=(team?'Tüm onaylı üyeler görebilir. ':'Kişisel hesabınıza kaydedilecek. ')+(full?'Gizli ve kullanılmayan fotoğraflar, notlar ve metinler dahildir.':'Gizli fotoğraf ve metinler ile proje notları çıkarıldı. Tüm slaytlar dahildir.');
+  if(!confirm(warn+'\n'+(1+(record.versions[0].data.deck?.others.length||0))+' slayt · '+record.assets.length+' görsel · '+(bytes/1e6).toFixed(2)+' MB. Devam edilsin mi?')){info('');return}
+  const base=where(),by=user.uid;
+  if(pending9&&pending9.base===base&&pending9.by===by){
+   const old=await api(base+'/index/'+pending9.id);
+   if(old){pending9=null;await view(area);info('Önceki kopya kayıtlı. Yeni değişiklikler için tekrar kaydedin.');return}
+  }
+  const id=pending9?.base===base?pending9.id:Date.now()+'-'+uid4();pending9={id,base,by};
+  const parent=source9?.team===team&&source9.name===name?' · önceki '+source9.id.slice(-8):'';
+  await api(base,'PATCH',{['records/'+id]:{by,value},['index/'+id]:{by,value:name+' · '+new Date().toLocaleString('tr-TR')+parent}});
+  source9={name,id,team};
+  try{await view(area);pending9=null;info('Yeni kopya kaydedildi. Önceki kayıtlar korundu.')}catch{info('Kaydedildi. Liste yenilenemedi. Yenile düğmesini kullanın.')}
  });
+
 })();
 
 </script>
