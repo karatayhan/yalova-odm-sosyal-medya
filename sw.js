@@ -1,5 +1,5 @@
 const scope=self.registration.scope;
-const prefix='yalova-odm-social:'+scope+':',cacheId=prefix+'8.0.0';
+const prefix='yalova-odm-social:'+scope+':',cacheId=prefix+'8.1.0';
 const urls=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','maskable-512.png'].map(path=>new URL(path,scope).href);
 async function valid(r,url){
  if(!r.ok||r.redirected||r.type==='opaque')return false;

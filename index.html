@@ -492,6 +492,18 @@ body.focus7 main{display:block;max-width:1100px}
 #studioJump7{color:#075e55}
 
 
+#space81{max-width:min(92vw,570px);color:#123449;padding:20px;border:0;border-radius:18px;overflow:auto;max-height:88dvh;overflow-wrap:anywhere}
+#space81 [hidden]{display:none!important}
+#space81 .line81{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#space81 :is(h2,strong,span){margin:0 auto 0 0;flex:1 1 130px;min-width:0}
+#space81 #items81 .line81{padding:10px 0;border-top:1px solid #cedde1}
+#space81 button{width:auto;min-height:39px;background:#edf5f6;color:#113b4d;border:1px solid #cadfdf;border-radius:9px;padding:8px 12px}
+#space81 .go81,#space81 [aria-pressed=true]{background:#006e66;color:white}
+#space81 p,#space81 small{display:block;font-size:14px;line-height:1.5;margin:12px 0;color:#365562}
+#space81 #info81{color:#93510d;font-weight:600}
+#space81 input{width:100%;display:block;margin:5px 0 12px;padding:11px;font-size:16px;border:1px solid #b4cdd0;border-radius:9px}
+#space81 label{display:block;font-weight:600}
+#space81::backdrop{background:#08263c85}
 #syncOpen,#aiText,#review80 #serverOnly80{display:none!important}
 </style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"></head>
 <body>
@@ -501,7 +513,7 @@ body.focus7 main{display:block;max-width:1100px}
  <span id="projName">Adsız çalışma</span>
  <button id="quickSave"><span class="wideText">Projeyi kaydet</span><span class="phoneText">Kaydet</span></button>
  <button id="writer"><svg viewBox="0 0 24 24"><path d="M5 16L17 4l3 3L8 19l-4 1zM14 7l3 3M14 20h7"/></svg><span class="wideText">Metin asistanı</span><span class="phoneText">Asistan</span></button>
- <button id="syncOpen">Bulut</button><button id="install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 6v8m-4-4h8m-6 9h4"/></svg>Ana ekrana ekle</button>
+ <button id="spaces81">Alanlar</button><button id="syncOpen">Bulut</button><button id="install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 6v8m-4-4h8m-6 9h4"/></svg>Ana ekrana ekle</button>
 </div>
 
 <button id="exit7" hidden>Tam ekrandan çık</button><div id="recoverArea" class="storebox" hidden><span id="restoreLabel"></span><button class="main" id="restoreLocal">Kaldığım yerden devam et</button><button id="skipLocal">Bu dosyayla başla</button></div><main>
@@ -3196,7 +3208,7 @@ cn.onpointermove=e=>{
 cn.onpointerup=cn.onlostpointercapture=release72;
 cn.onpointercancel=e=>{if(moving&&moving.pointer===e.pointerId)finishMove(true)};
 document.addEventListener('keydown',e=>{
- if(['projects','compose','connection','shareSheet','installHelp'].some(id=>$(id).open)||$('checks').open||$('bundle').open||historyShortcut(e)||busyEdit)return;
+ if($('space81')?.open||['projects','compose','connection','shareSheet','installHelp'].some(id=>$(id).open)||$('checks').open||$('bundle').open||historyShortcut(e)||busyEdit)return;
  if(deletionShortcut(e))return;
  if(e.key==='Escape'){finishMove(true);selected=false;layerPick=[];present();return}
  if(moving)return;
@@ -4468,6 +4480,7 @@ if(typeof window!=='undefined'&&typeof window.matchMedia==='function')setupMobil
 
 function draftHTML(){
  let root=document.documentElement.cloneNode(true);
+ root.querySelector('#space81')?.remove();root.querySelector('#spaces81')?.remove();
  for(const id of ['list6','summary6','template','strip7','bin7','status6','dataStatus7','aiPreview7'])root.querySelector('#'+id)?.replaceChildren();
  for(const k of ['proof80','remote80','grid80','sheet80'])root.querySelector('#'+k).replaceChildren();root.querySelector('#log80').replaceChildren();root.querySelector('#notice80').textContent='';root.querySelector('#template').removeAttribute('data-sig');
  root.querySelectorAll('dialog').forEach(d=>d.removeAttribute('open'));
@@ -7172,6 +7185,145 @@ async function init(){
  setDeck54(await readDeck54(saved?.deck));ready=true;read80(saved?.studio80);refresh();installHistory();await beginRecovery()
 }
 init().catch(err=>{console.error(err);$('warn').textContent='Şablon yüklenemedi. Dosyayı bilgisayarınıza indirip güncel bir tarayıcıda açın.'});
+
+;(()=>{
+ if(!$('spaces81')||!/^https?:$/.test(location.protocol))return;
+ const d=document.createElement('dialog');d.id='space81';d.className='studioDialog';d.setAttribute('aria-labelledby','title81');
+ document.body.append(d);
+ d.innerHTML=`<div class="line81"><h2 id="title81">Çalışma alanları</h2><button id="close81">Kapat</button></div>
+ <p id="info81" role="status"></p>
+ <form id="auth81">
+ <p>Buluta kaydetmek için e-posta adresinizi doğrulayın. Cihazdaki arşiviniz otomatik olarak gönderilmez.</p>
+ <label>E-posta<input type="email" required id="mail81" autocomplete="username"></label>
+ <label>Şifre<input type="password" required minlength="8" id="pass81" autocomplete="current-password" placeholder="En az 8 karakter"></label>
+ <div class="line81"><button class="go81">Giriş yap</button><button type="button" id="join81">Hesap oluştur</button><button type="button" id="reset81">Şifremi unuttum</button></div>
+ <small>İlk kullanımda hesap oluşturun. E-postadaki doğrulama bağlantısını açtıktan sonra giriş yapın.</small></form>
+ <div id="user81" hidden>
+ <div class="line81"><strong id="identity81"></strong><button id="out81">Çıkış yap</button></div>
+ <div class="line81"><button id="mine81">Kişisel</button><button id="team81">Ortak</button><button hidden id="admin81">Üyeler</button><button id="refresh81">Yenile</button></div>
+ <p id="note81"></p>
+ <div id="upload81" hidden><label>Proje adı<input maxlength="90" id="name81" placeholder="Tasarımınıza ad verin"></label><button class="go81" id="save81"></button></div>
+ <button id="ask81" hidden>Üyelik isteği gönder</button><div id="items81"></div>
+ <small>Buluta yalnızca burada kaydettiğiniz kopyalar gider. Çıkış yaptığınızda açık tasarım ve cihazdaki otomatik kayıtlar kalır. Ortak cihazlarda kişisel tasarım açmayın.</small>
+ </div>`;
+ const el=n=>$(n+'81'),info=s=>el('info').textContent=s,show=(n,b)=>el(n).hidden=!b;
+ let user=null,admin=false,area='mine',wait=false;
+ const key='AIzaSyBEd9E1UJvRrc4iJDqDlv8DrwTXlx4R8t4',db='https://yalova-odm-sosyal-medya-default-rtdb.europe-west1.firebasedatabase.app/';
+ const err=s=>{throw Error(s)};
+ async function http(url,method='GET',body){
+  const res=await fetch(url,{method,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000),...(body===undefined?{}:{body:JSON.stringify(body),headers:{'Content-Type':'application/json'}})});
+  const data=await res.json();
+  if(!res.ok){
+   const code=data?.error?.message||data?.error;
+   if(String(code).startsWith('Permission denied'))err('Erişim reddedildi. Üyeliğinizi kontrol edin.');
+   if(res.status===401||res.status===403){logout();err('Oturum sonlandı. Tekrar giriş yapın.')}
+   if(code==='EMAIL_EXISTS')err('Hesabınız varsa giriş yapın veya şifrenizi sıfırlayın.');
+   if(code==='INVALID_LOGIN_CREDENTIALS'||code==='INVALID_PASSWORD'||code==='EMAIL_NOT_FOUND')err('E-posta veya şifreyi kontrol edin.');
+   if(String(code).includes('TOO_MANY'))err('Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.');
+   err('İşlem tamamlanamadı. Hesap bilgilerini ve bağlantıyı kontrol edin.')
+  }
+  return data
+ }
+ const auth=(op,b)=>http('https://identitytoolkit.googleapis.com/v1/accounts:'+op+'?key='+key,'POST',b);
+ function api(path,method,body){
+  if(!user||Date.now()>=user.expires){logout();err('Oturum süresi doldu. Tekrar giriş yapın.')}
+  return http(db+path+'.json?auth='+encodeURIComponent(user.token),method,body)
+ }
+ function logout(){
+  user=null;admin=false;area='mine';el('auth').reset();el('items').replaceChildren();el('identity').textContent='';el('name').value='';
+  show('user',false);show('auth',true);show('admin',false);info('Çıkış yapıldı.')
+ }
+ async function run(fn){
+  if(wait)return;wait=true;d.inert=true;info('İşlem sürüyor…');
+  try{await fn()}catch(e){info(e.name==='Error'?e.message:'İşlem doğrulanamadı. Bağlantıyı kontrol edip listeyi yenileyin.')}
+  finally{wait=false;d.inert=false;d.scrollTop=0}
+ }
+ const on=(n,fn)=>el(n).onclick=()=>run(fn);
+ el('close').onclick=()=>d.close();d.oncancel=e=>{if(wait)e.preventDefault()};
+ d.onclose=()=>{el('pass').value='';el('items').replaceChildren()};
+ el('spaces').onclick=()=>{if(!d.open)d.showModal();info('');if(user){el('name').value=activeProject?.name||'';run(()=>view('mine'))}};
+ async function login(create){
+  if(!el('auth').reportValidity()){info('E-posta ve şifreyi kontrol edin.');return}
+  const email=el('mail').value.trim(),password=el('pass').value;el('pass').value='';
+  const {idToken,localId,expiresIn}=await auth(create?'signUp':'signInWithPassword',{email,password,returnSecureToken:true});
+  const {users}=await auth('lookup',{idToken});
+  if(!users[0].emailVerified){
+   await auth('sendOobCode',{requestType:'VERIFY_EMAIL',idToken});
+   info('Doğrulama e-postası gönderildi. Gereksiz klasörünü de kontrol edin. Bağlantıyı açtıktan sonra yeniden giriş yapın.');return
+  }
+  user={uid:localId,email:users[0].email,token:idToken,expires:Date.now()+(Number(expiresIn||3600)-30)*1000};
+  el('identity').textContent=user.email;el('name').value=activeProject?.name||'';show('auth',false);show('user',true);
+  try{await api('adminCheck');admin=true}catch(e){if(!user||!e.message.startsWith('Erişim'))throw e;admin=false}
+  show('admin',admin);await view('mine')
+ }
+ el('auth').onsubmit=e=>{e.preventDefault();run(()=>login(false))};
+ on('join',()=>login(true));on('out',logout);
+ on('reset',async()=>{if(!el('mail').reportValidity()){info('E-posta adresinizi yazın.');return}
+ await auth('sendOobCode',{requestType:'PASSWORD_RESET',email:el('mail').value.trim()});info('Kayıtlı adresinize gelen şifre sıfırlama bağlantısını kontrol edin.')});
+ function line(title,actions){
+  const row=document.createElement('div'),name=document.createElement('span');name.textContent=title;row.className='line81';row.append(name);
+  for(const [label,fn] of actions){const b=document.createElement('button');b.textContent=label;b.onclick=()=>run(fn);row.append(b)}
+  el('items').append(row)
+ }
+ const where=()=>area==='mine'?'personal/'+user.uid:'team';
+ const good=id=>/^[A-Za-z0-9_-]{6,128}$/.test(id);
+ async function view(next){
+  area=next;el('items').replaceChildren();show('upload',false);show('ask',false);
+  for(const n of ['mine','team','admin'])el(n).setAttribute('aria-pressed',String(n===area));
+  el('note').textContent='';info('');
+  if(area==='admin'&&admin){
+   const [requests,members]=await Promise.all([api('requests'),api('members')]);
+   el('note').textContent='Üyeliği onaylamadan önce e-posta adresini kurum listenizle karşılaştırın.';
+   for(const [id,email] of Object.entries(requests||{}))if(good(id)){
+    const handle=async accept=>{if(!confirm(email+(accept?' ortak alana eklensin mi?':' isteği reddedilsin mi?'))){info('');return}
+     const changes={['requests/'+id]:null};if(accept)changes['members/'+id]=email;
+     await api('','PATCH',changes);await view('admin')};
+    line('İstek · '+email,[['Onayla',()=>handle(true)],['Reddet',()=>handle(false)]])
+   }
+   for(const [id,email] of Object.entries(members||{}))if(good(id))line('Üye · '+email,[['Erişimi kaldır',async()=>{
+    if(confirm(email+' için ortak alan erişimi kaldırılsın mı?'))await api('members/'+id,'DELETE');await view('admin')
+   }]]);
+   if(!el('items').children.length)info('Üye veya bekleyen istek yok.');return
+  }
+  if(area==='team'&&!admin&&await api('members/'+user.uid)!==user.email){
+   const pending=await api('requests/'+user.uid);
+   el('note').textContent=pending?'Üyelik isteğiniz yönetici onayı bekliyor.':'Ortak alan için yöneticinin onayı gerekir. İstek gönderdiğinizde e-posta adresiniz yöneticiye iletilir.';
+   show('ask',!pending);return
+  }
+  const mine=area==='mine';el('note').textContent=mine?'Bu bulut kayıtlarını yalnızca sizin hesabınız açabilir.':'Onaylı üyeler tasarımları açabilir ve düzenleyip yeni kopyalar kaydedebilir.';
+  el('save').textContent=mine?'Kişisel alana kopyala':'Ortak alanda paylaş';
+  const list=await api(where()+'/index');show('upload',true);
+  for(const [id,item] of Object.entries(list||{}).sort(([a],[b])=>b.localeCompare(a))){
+   if(!good(id)||typeof item?.value!=='string')continue;
+   const actions=[['Aç',async()=>{
+    if(!confirm('Açık taslak değişecek. Bu kopya cihazda otomatik kaydedilecek. Devam edilsin mi?')){info('');return}
+    const rec=await api(where()+'/records/'+id);
+    const r=JSON.parse(rec?.value||'null',(k,v)=>['__proto__','constructor','prototype'].includes(k)?undefined:v);
+    if(!validRecord(r)||r.kind!=='project'||r.versions.length!==1)err('Proje doğrulanamadı.');
+    const before=snapshot();try{await loadProject(unpackRecord(r,0))}catch{restoreShot(before);err('Proje açılamadı.')}
+    setActive(null);unsavedWork=true;updateName();replaceSession();d.close();statusNote(r.name+' kopyası açıldı.')
+   }]];
+   if(admin||item.by===user.uid)actions.push(['Sil',async()=>{
+    if(confirm(item.value+' buluttan kalıcı olarak silinsin mi?'))await api(where(),'PATCH',{['records/'+id]:null,['index/'+id]:null});await view(area)
+   }]);
+   line(item.value,actions)
+  }
+  if(!el('items').children.length)info('Bu alanda kayıtlı tasarım yok.')
+ }
+ on('ask',async()=>{await api('requests/'+user.uid,'PUT',user.email);await view('team')});
+ for(const n of ['team','mine','admin'])on(n,()=>view(n));
+ on('refresh',()=>view(area));
+ on('save',async()=>{
+  const name=el('name').value.trim();if(!name)err('Proje adı yazın.');
+  const team=area==='team';
+  if(!confirm((team?'Tüm onaylı üyeler bu kopyayı görebilir. ':'Bu kopya kişisel hesabınıza yüklenecek. ')+'Tüm slaytlar, gizli ve kullanılmayan fotoğraflar ile proje notları dahil edilir. Devam edilsin mi?')){info('');return}
+  const record=makeRecord(name,'project',null),value=JSON.stringify(record);
+  if(value.length>14500000||new Blob([JSON.stringify(value)]).size>15500000)err('Proje büyük. Kullanılmayan fotoğrafları temizleyin veya slaytları ayrı kaydedin.');
+  const id=Date.now()+'-'+uid4(),by=user.uid;
+  await api(where(),'PATCH',{['records/'+id]:{by,value},['index/'+id]:{by,value:name+' · '+new Date().toLocaleString('tr-TR')}});
+  await view(area);info('Yeni kopya kaydedildi. Önceki kayıtlar korundu.')
+ });
+})();
 
 </script>
 <script type="text/plain" id="licenses">Inter
