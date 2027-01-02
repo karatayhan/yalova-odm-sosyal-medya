@@ -1,6 +1,6 @@
 const scope=self.registration.scope;
-const prefix='yalova-odm-social:'+scope+':',cacheId=prefix+'10.0.0';
-const urls=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','maskable-512.png'].map(path=>new URL(path,scope).href);
+const prefix='yalova-odm-social:'+scope+':',cacheId=prefix+'11.0.0';
+const urls=['./','odm-media11.js','odm-fonts11.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','maskable-512.png'].map(path=>new URL(path,scope).href);
 async function valid(r,url){
  if(!r.ok||r.redirected||r.type==='opaque')return false;
  const type=r.headers.get('content-type')||'';
@@ -29,6 +29,7 @@ self.addEventListener('fetch',e=>{
  if(!urls.includes(key))return;
  e.respondWith((async()=>{
   const cache=await caches.open(cacheId);
+  if(key.endsWith('11.js')){const hit=await cache.match(key);if(hit)return hit}
   let r;
   try{r=await fetch(req,{signal:AbortSignal.timeout(10000)});if(r.status>=500)return await cache.match(key)||r}catch{return await cache.match(key)||Response.error()}
   if(!new URL(req.url).search&&await valid(r,key))try{await cache.put(key,r.clone())}catch{}
